@@ -1,0 +1,88 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rpm:
+    name: RPM (Anda)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/terrapkg/builder:f44
+      options: --cap-add=SYS_ADMIN --privileged
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up git repository
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # Same name as Source0, so Anda builds this commit instead of downloading a tag
+      - name: Make source tarball
+        run: |
+          version=$(sed -n 's/^Version: *//p' packaging/plasma-applet-santatracker.spec)
+          git archive --prefix="santatracker-$version/" -o "santatracker-$version.tar.gz" HEAD
+
+      - name: Install build dependencies
+        run: dnf5 builddep -y packaging/plasma-applet-santatracker.spec
+
+      - name: Build with Andaman
+        run: anda build santatracker -c terra-44-x86_64 -rrpmbuild
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rpm
+          path: anda-build/rpm/rpms/*.noarch.rpm
+          if-no-files-found: error
+
+  deb:
+    name: deb
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Meson
+        run: sudo apt-get update && sudo apt-get install -y meson
+
+      - name: Build
+        run: packaging/build-deb.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deb
+          path: dist/*.deb
+          if-no-files-found: error
+
+  release:
+    name: Release
+    needs: [rpm, deb]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check that every version matches the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -qF "version: '$version'" meson.build
+          grep -q "^Version: *$version\$" packaging/plasma-applet-santatracker.spec
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum -- * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes --title "Santa Tracker ${GITHUB_REF_NAME#v}"

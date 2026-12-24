@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Jaiden Riordan", "Email": "me@jaiden.sh" }],
+        "BugReportUrl": "https://github.com/nothingneko/santatracker/issues",
+        "Category": "Fun and Games",
+        "Description": "Track Santa Claus on his journey around the world. Thank you to NORAD Tracks Santa, not affiliated.",
+        "Icon": "sh.jaiden.santatracker-symbolic",
+        "Id": "sh.jaiden.santatracker",
+        "License": "GPL-3.0-or-later",
+        "Name": "Santa Tracker",
+        "Version": "@VERSION@",
+        "Website": "https://github.com/nothingneko/santatracker"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

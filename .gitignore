@@ -1,0 +1,6 @@
+build/
+dist/
+__pycache__/
+/norad-*/
+/anda-build/
+/*.tar.gz

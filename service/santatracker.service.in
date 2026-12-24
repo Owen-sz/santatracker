@@ -1,0 +1,18 @@
+[Unit]
+Description=Santa Tracker
+
+[Service]
+Type=dbus
+BusName=sh.jaiden.SantaTracker
+ExecStart=@LIBEXECDIR@/santatracker
+CacheDirectory=santatracker
+MemoryMax=128M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+LockPersonality=yes
+RestrictRealtime=yes

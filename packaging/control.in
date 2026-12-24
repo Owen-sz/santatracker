@@ -1,0 +1,9 @@
+Package: plasma-widget-santatracker
+Version: @VERSION@
+Architecture: all
+Maintainer: Jaiden Riordan <me@jaiden.sh>
+Section: kde
+Priority: optional
+Depends: plasma-workspace (>= 4:6.2), python3 (>= 3.9), python3-gi, dbus-user-session, hicolor-icon-theme
+Homepage: https://github.com/nothingneko/santatracker
+Description: Plasma widget to track Santa Claus on his journey around the world. Thank you to NORAD Tracks Santa, not affiliated.
