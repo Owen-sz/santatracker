@@ -15,7 +15,7 @@ jobs:
     name: RPM (Anda)
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/terrapkg/builder:f44
+      image: ghcr.io/terrapkg/builder:f45
       options: --cap-add=SYS_ADMIN --privileged
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,7 +33,7 @@ jobs:
         run: dnf5 builddep -y packaging/plasma-applet-santatracker.spec
 
       - name: Build with Andaman
-        run: anda build santatracker -c terra-44-x86_64 -rrpmbuild
+        run: anda build santatracker -c terra-45-x86_64 -rrpmbuild
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
