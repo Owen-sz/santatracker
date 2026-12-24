@@ -8,7 +8,7 @@ little widget to track santa. put it on your taskbar or desktop.
 
 Grab the RPM or Deb. If you're on NixOS please consider contributing a Nix package, if you're on Arch figure it out yourself.
 
-Grab the packages [here](https://github.com/nothingneko/santatracker/actions/runs/51687189313). If you're not signed in try [nightly.link](nightly.link/nothingneko/santatracker/actions/runs/51687189313).
+Grab the packages [here](https://github.com/nothingneko/santatracker/actions/runs/51688958087). If you're not signed in try [nightly.link](https://nightly.link/nothingneko/santatracker/actions/runs/51688958087).
 
 You NEED Plasma 6.2 or later, sorry Ubuntu 24.04 people.
 
